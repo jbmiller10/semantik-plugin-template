@@ -1,0 +1,1 @@
+# Semantik Plugin Contract Tests

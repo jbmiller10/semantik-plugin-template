@@ -1,0 +1,73 @@
+# Semantik Plugin Package Template
+#
+# Instructions:
+# 1. Replace PLUGIN_NAME with your plugin name (e.g., "notion-connector")
+# 2. Replace PACKAGE_NAME with Python package name (e.g., "semantik_plugin_notion")
+# 3. Replace PLUGIN_CLASS with your class name (e.g., "NotionConnector")
+# 4. Update description, author, URLs
+# 5. Add your dependencies
+
+[project]
+name = "semantik-plugin-PLUGIN_NAME"
+version = "1.0.0"
+description = "Semantik plugin: PLUGIN_NAME"
+readme = "README.md"
+license = "MIT"
+requires-python = ">=3.11,<3.13"
+authors = [
+    { name = "Your Name", email = "you@example.com" },
+]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Intended Audience :: Developers",
+    "License :: OSI Approved :: MIT License",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+]
+dependencies = [
+    # Add your runtime dependencies here
+    # Do NOT add semantik as a dependency for protocol-based plugins
+    # Example:
+    # "aiohttp>=3.8.0",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=7.0.0",
+    "pytest-asyncio>=0.21.0",
+    "ruff>=0.1.0",
+    "mypy>=1.0.0",
+]
+
+# Entry point for Semantik plugin discovery
+# Format: plugin-id = "package.module:ClassName"
+[project.entry-points."semantik.plugins"]
+PLUGIN_NAME = "PACKAGE_NAME:PLUGIN_CLASS"
+
+[project.urls]
+Homepage = "https://github.com/yourusername/semantik-plugin-PLUGIN_NAME"
+Repository = "https://github.com/yourusername/semantik-plugin-PLUGIN_NAME"
+Issues = "https://github.com/yourusername/semantik-plugin-PLUGIN_NAME/issues"
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/PACKAGE_NAME"]
+
+[tool.pytest.ini_options]
+asyncio_mode = "auto"
+testpaths = ["tests"]
+
+[tool.ruff]
+target-version = "py311"
+line-length = 100
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "UP", "B", "C4"]
+
+[tool.mypy]
+python_version = "3.11"
+strict = true
