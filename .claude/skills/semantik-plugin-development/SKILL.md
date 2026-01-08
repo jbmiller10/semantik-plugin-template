@@ -8,6 +8,16 @@ allowed-tools: Read, Write, Edit, Glob, Grep, Bash
 
 This skill helps you create plugins for Semantik, a self-hosted semantic search engine. Plugins extend Semantik's capabilities for document ingestion, embedding, chunking, reranking, extraction, and AI agents.
 
+## Protocol Version
+
+**Current Version:** 1.0.0
+
+Breaking changes to protocols increment the major version. Your plugins continue to work as long as they satisfy the protocol interface.
+
+## Security Note
+
+Plugins run **in-process** with the main Semantik application (no sandboxing). Only install plugins you trust. See [Security Guide](security-guide.md) for details.
+
 ## Quick Start
 
 Create a minimal connector plugin in 5 minutes:
@@ -65,13 +75,18 @@ class MyConnector:
 | `extractor` | Extract entities/metadata | `extract()` | [extractor.py](../../../templates/extractor.py) |
 | `agent` | LLM-powered capabilities | `execute()` | [agent.py](../../../templates/agent.py) |
 
-**Detailed guides:**
+**Type-specific guides:**
 - [Connector Guide](connector-guide.md) - Document sources, async iterators
 - [Embedding Guide](embedding-guide.md) - Query/document modes, dimensions
 - [Chunking Guide](chunking-guide.md) - Text segmentation strategies
 - [Reranker Guide](reranker-guide.md) - Cross-encoder reranking
 - [Extractor Guide](extractor-guide.md) - Entity and metadata extraction
 - [Agent Guide](agent-guide.md) - LLM agents, streaming, context
+
+**Cross-cutting guides:**
+- [Testing Guide](testing-guide.md) - Contract tests, mocks, fixtures
+- [Security Guide](security-guide.md) - Trust model, best practices
+- [Advanced Guide](advanced-guide.md) - Health checks, dependencies, migration
 
 ---
 
